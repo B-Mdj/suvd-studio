@@ -66,6 +66,15 @@ describe("choosing a slot", () => {
   });
 });
 
+it("records which way each step change went", () => {
+  const forward = run(toDeposit);
+  expect(forward.direction).toBe("forward");
+  expect(run([{ type: "back" }], forward).direction).toBe("back");
+  expect(run([{ type: "back" }, { type: "next" }], forward).direction).toBe("forward");
+  const failed = { type: "holdFailed", failure: { kind: "slotTaken" } } as const;
+  expect(run([{ type: "paymentRequested" }, failed], forward).direction).toBe("back");
+});
+
 describe("details", () => {
   it("shows errors instead of advancing", () => {
     const state = run([...toDeposit, { type: "back" }]);

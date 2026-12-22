@@ -34,7 +34,7 @@ export function DayPicker({ dates, selected, onSelect, text, common }: DayPicker
               onClick={() => {
                 if (!closed) onSelect(date);
               }}
-              className="flex min-h-[76px] w-[54px] flex-none snap-start flex-col items-center justify-center gap-[3px] rounded-[2px] border border-paper/40 aria-disabled:cursor-not-allowed aria-disabled:border-dashed aria-disabled:border-paper/28 aria-disabled:text-paper/50 aria-pressed:border-brass-selected aria-pressed:bg-brass-selected aria-pressed:text-wine"
+              className="flex min-h-[76px] w-[54px] flex-none snap-start flex-col items-center justify-center gap-[3px] rounded-[2px] border border-paper/40 aria-disabled:cursor-not-allowed aria-disabled:border-dashed aria-disabled:border-paper/28 aria-disabled:text-paper/50 aria-pressed:chosen aria-pressed:border-brass-selected aria-pressed:bg-brass-selected aria-pressed:text-wine"
             >
               <span className="text-xs tracking-[0.02em]">
                 {text.weekdaysShort[getWeekday(date)]}

@@ -15,7 +15,7 @@ export function DetailsStep({ state, dispatch, text }: StepProps) {
 
   return (
     <>
-      <StepHeading text={details.heading} />
+      <StepHeading>{details.heading}</StepHeading>
       <p className="mt-1.5 mb-[22px] text-[13px] leading-[1.6] text-paper/78">
         {held ? details.held : details.body}
       </p>

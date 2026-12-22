@@ -30,6 +30,8 @@ export interface Hold {
 
 export interface BookingState {
   stage: Step | "confirmed";
+  /** Which way the last step change went, for its animation. */
+  direction: "forward" | "back";
   draft: Draft;
   hold: Hold | null;
   payment: "idle" | "creating" | "waiting" | "paid" | PaymentRejection;
@@ -60,6 +62,7 @@ export type BookingAction =
 
 export const initialState: BookingState = {
   stage: "service",
+  direction: "forward",
   draft: {
     serviceId: null,
     stylistId: null,
@@ -121,12 +124,12 @@ function selectService(state: BookingState, serviceId: ServiceId): BookingState 
 function open(state: BookingState, serviceId: ServiceId | undefined): BookingState {
   // A payment in progress, or a confirmation not seen yet, comes first.
   if (state.payment !== "idle" || state.stage === "confirmed" || !serviceId) return state;
-  return { ...selectService(state, serviceId), stage: "stylist", notice: null };
+  return { ...selectService(state, serviceId), stage: "stylist", direction: "forward", notice: null };
 }
 
 function close(state: BookingState): BookingState {
   if (state.stage === "confirmed") return initialState;
-  if (state.payment === "paid") return { ...state, stage: "confirmed", payment: "idle" };
+  if (state.payment === "paid") return { ...state, stage: "confirmed", direction: "forward", payment: "idle" };
   if (state.payment === "late" || state.payment === "cancelled") return abandonHold(state);
   // "creating" carries on, so a hold made while closed is not lost.
   return state.payment === "waiting" ? { ...state, payment: "idle" } : state;
@@ -138,13 +141,13 @@ function goNext(state: BookingState): BookingState {
     return { ...state, showErrors: true };
   }
   const next = steps[steps.indexOf(state.stage) + 1];
-  return next ? { ...state, stage: next, notice: null } : state;
+  return next ? { ...state, stage: next, direction: "forward", notice: null } : state;
 }
 
 function goBack(state: BookingState): BookingState {
   if (state.stage === "confirmed") return state;
   const previous = steps[steps.indexOf(state.stage) - 1];
-  return previous ? { ...state, stage: previous, notice: null } : state;
+  return previous ? { ...state, stage: previous, direction: "back", notice: null } : state;
 }
 
 export function bookingReducer(state: BookingState, action: BookingAction): BookingState {
@@ -188,7 +191,7 @@ export function bookingReducer(state: BookingState, action: BookingAction): Book
     case "newTimeRequested":
       return abandonHold(state);
     case "confirmationOpened":
-      return { ...state, stage: "confirmed", payment: "idle" };
+      return { ...state, stage: "confirmed", direction: "forward", payment: "idle" };
     case "restarted":
       return initialState;
   }

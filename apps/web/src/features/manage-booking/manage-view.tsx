@@ -1,7 +1,6 @@
 import { salon } from "@suvd/shared";
 import type { Locale } from "@suvd/shared";
 import Link from "next/link";
-import { Emphasis } from "@/components/emphasis";
 import { Logo } from "@/components/logo";
 import { dictionary } from "@/content/dictionary";
 import { LanguageSwitch } from "@/features/home/language-switch";
@@ -25,7 +24,7 @@ export function ManageView({ locale }: { locale: Locale }) {
       <main className={`${wrap} pt-10 desk:pt-20`}>
         <div className="mx-auto max-w-[560px]">
           <h1 className="font-display text-[36px] leading-[1.1] font-light text-wine desk:text-[52px] desk:leading-[1.05]">
-            <Emphasis text={manage.heading} />
+            {manage.heading}
           </h1>
           <p className="mt-3 mb-7 text-[15px] leading-[1.65] text-muted-strong">{manage.body}</p>
           <ManageBooking locale={locale} text={manage} booking={booking} common={common} />

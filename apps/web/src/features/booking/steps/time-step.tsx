@@ -41,7 +41,7 @@ export function TimeStep({ state, dispatch, text, common }: StepProps) {
 
   return (
     <>
-      <StepHeading text={text.time.heading} />
+      <StepHeading>{text.time.heading}</StepHeading>
       <div className="mt-[18px]">
         <DayPicker
           dates={dates}
@@ -51,8 +51,7 @@ export function TimeStep({ state, dispatch, text, common }: StepProps) {
           common={common}
         />
       </div>
-      <div className="mt-3.5 mb-[18px] h-px bg-brass/60" />
-      <p className="mb-3 text-[13px] text-paper/78">
+      <p className="mt-6 mb-3 font-display text-[22px] leading-tight lining-nums">
         {date ? formatLongDate(date, text.time, common) : text.time.chooseDay}
       </p>
       <SlotSection

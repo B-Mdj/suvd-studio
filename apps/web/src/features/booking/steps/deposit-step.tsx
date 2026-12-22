@@ -22,7 +22,7 @@ export function DepositStep({ state, locale, text, common }: StepProps) {
 
   return (
     <>
-      <StepHeading text={label.heading} />
+      <StepHeading>{label.heading}</StepHeading>
       <p className="mt-1.5 mb-[18px] text-[13px] leading-[1.6] text-paper/78">
         {fill(label.body, { percent: DEPOSIT_PERCENT })}
       </p>
@@ -36,7 +36,7 @@ export function DepositStep({ state, locale, text, common }: StepProps) {
             { label: label.total, value: formatAmount(service.price, service, common) },
           ]}
         />
-        <div className="flex items-baseline justify-between gap-4 border-y border-brass py-3.5">
+        <div className="flex mt-3 items-baseline justify-between gap-4 border-y border-brass py-3.5">
           <dt className="text-sm font-semibold">
             {fill(label.deposit, { percent: DEPOSIT_PERCENT })}
           </dt>

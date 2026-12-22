@@ -1,0 +1,219 @@
+/*
+ * All movement lives here. Every utility is a no-op with reduced motion, and the
+ * scroll-driven ones also need animation-timeline. What is left is the finished state.
+ * Only transform, opacity and clip-path are animated.
+ */
+@theme {
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes ease-back {
+  from {
+    transform: scale(1.04);
+  }
+}
+@keyframes unclip {
+  from {
+    clip-path: inset(0 0 22% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(28px);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--step-from));
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes settle {
+  from {
+    transform: scale(0.92);
+  }
+}
+@keyframes pearl-grow {
+  from {
+    transform: scale(0.25);
+  }
+}
+@keyframes sheen {
+  from {
+    transform: translateX(-110%);
+  }
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+/* On page load. */
+@utility rise-line {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 900ms var(--ease-settle) both;
+  }
+}
+@utility photo-settle {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: ease-back 900ms var(--ease-settle) both;
+  }
+}
+
+/* On scroll. */
+@utility photo-unclip {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: unclip auto var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+@utility leader-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: draw auto var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 35%;
+    }
+  }
+}
+@utility drift-in {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      animation: drift auto var(--ease-settle) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+  }
+}
+@utility header-line {
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: appear auto linear both;
+      animation-timeline: scroll();
+      animation-range: 0 60px;
+    }
+  }
+}
+
+/* In the booking panel. */
+@utility step-forward {
+  --step-from: 28px;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: step-in 450ms var(--ease-settle) both;
+  }
+}
+@utility step-back {
+  --step-from: -28px;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: step-in 450ms var(--ease-settle) both;
+  }
+}
+@utility sheet-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: sheet-in 600ms var(--ease-settle) both;
+  }
+}
+@utility chosen {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: settle 400ms var(--ease-settle) both;
+  }
+}
+@utility mark-draw {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: draw 600ms var(--ease-settle) 200ms both;
+  }
+}
+/* The only loop: it says the payment is still being checked. */
+@utility breathing {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: breathe 3s ease-in-out infinite;
+  }
+}
+
+/* The pearl. `sheen-once` passes over it on arrival, otherwise on hover of its link. */
+@utility pearl-grow {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pearl-grow 900ms var(--ease-settle) both;
+  }
+}
+@utility pearl-sheen {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-110%);
+    border-radius: 50%;
+    background-image: radial-gradient(circle, #ffffff 0%, transparent 70%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :is(a, button):hover &::after {
+      animation: sheen 900ms var(--ease-settle);
+    }
+  }
+}
+@utility sheen-once {
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      animation: sheen 900ms var(--ease-settle) 700ms both;
+    }
+  }
+}
+
+/* A brass underline that a wine one grows over on hover. Goes around the link's text. */
+@utility grow-underline {
+  position: relative;
+  border-bottom: 1px solid var(--color-brass);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  :is(a, button):is(:hover, :focus-visible) &::after {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      transition: transform 450ms var(--ease-settle);
+    }
+  }
+}

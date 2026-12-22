@@ -1,5 +1,6 @@
 import { formatMNT, getService } from "@suvd/shared";
 import Link from "next/link";
+import { Emphasis } from "@/components/emphasis";
 import { formatLongDate } from "@/lib/dates";
 import { getPath } from "@/lib/paths";
 import { fill, formatAmount } from "@/lib/text";
@@ -26,12 +27,11 @@ export function ConfirmedStep({ state, locale, text, common }: StepProps) {
     <div className="pt-7">
       <span
         aria-hidden
-        className="pearl block size-7 shadow-[0_0_0_1px_var(--color-brass),0_0_0_7px_rgb(176_141_87/0.18)]"
+        className="pearl pearl-sheen pearl-grow sheen-once block size-16 origin-top-left shadow-[0_0_0_1px_var(--color-brass)]"
       />
-      <StepHeading
-        text={text.confirmed.heading}
-        className="mt-[26px] mb-2 text-[36px] leading-[1.08]"
-      />
+      <StepHeading className="mt-7 mb-2 text-[40px] leading-[1.02]">
+        <Emphasis text={text.confirmed.heading} />
+      </StepHeading>
       <p className="mb-[22px] text-sm leading-[1.65] text-paper/80">
         {fill(text.confirmed.thanks, { name: request.name })}
       </p>

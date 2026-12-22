@@ -5,6 +5,7 @@ function chooseTime(state: BookingState, notice: Notice | null): BookingState {
   return {
     ...state,
     stage: "time",
+    direction: "back",
     payment: "idle",
     draft: { ...state.draft, time: null },
     notice,

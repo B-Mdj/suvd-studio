@@ -45,11 +45,11 @@ export function BookingDetails(props: BookingDetailsProps) {
   return (
     <>
       {/* Remounted when the status changes, which moves focus here from the cancel button. */}
-      <StepHeading key={status} text={text.details} />
+      <StepHeading key={status}>{text.details}</StepHeading>
       <dl className="mt-5">
         <SummaryRows rows={rows} />
       </dl>
-      <p role="status" className="border-t border-brass/55 pt-4 text-sm leading-[1.65]">
+      <p role="status" className="pt-4 text-sm leading-[1.65]">
         {fill(text.messages[getMessage(appointment)], {
           amount: formatMNT(deposit),
           hours: REFUND_NOTICE_HOURS,

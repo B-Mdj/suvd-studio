@@ -1,13 +1,13 @@
-import type { Emphasised } from "@/content/types";
-import { Emphasis } from "./emphasis";
+interface SectionHeadingProps {
+  id: string;
+  children: string;
+  className: string;
+}
 
-export function SectionHeading({ id, text }: { id: string; text: Emphasised }) {
+export function SectionHeading({ id, children, className }: SectionHeadingProps) {
   return (
-    <h2
-      id={id}
-      className="font-display text-[36px] leading-[1.1] font-light text-wine desk:text-[52px] desk:leading-[1.05]"
-    >
-      <Emphasis text={text} />
+    <h2 id={id} className={`font-display font-light text-balance text-wine ${className}`}>
+      {children}
     </h2>
   );
 }

@@ -19,6 +19,11 @@ export function QpayWaiting({ appointment, text }: QpayWaitingProps) {
         <QrCode value={appointment.qrText} label={text.qrLabel} />
       </div>
       <p className="mt-4 text-center text-[13px] leading-[1.6] text-muted">{text.scan}</p>
+      {appointment.mode === "MOCK" && (
+        <p className="mt-4 rounded-[2px] bg-blush px-3.5 py-3 text-xs leading-[1.55] text-muted-strong">
+          {text.demo}
+        </p>
+      )}
     </div>
   );
 }

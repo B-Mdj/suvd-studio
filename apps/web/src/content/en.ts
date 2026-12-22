@@ -12,35 +12,39 @@ export const en: Dictionary = {
     weekdays: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
   },
   home: {
-    nav: { label: "Main", services: "Services", team: "Team", book: "Book a visit" },
+    nav: { label: "Main", services: "Services", team: "Team" },
     language: "Language",
     bookShort: "Book",
     bookLong: "Book a visit",
     hero: {
-      eyebrow: "Hair, nails, brows · Khan-Uul District",
-      heading: { before: "", em: "Calm,", after: " careful beauty in Khan-Uul" },
-      body: "Unhurried, attentive care. Book ahead, and everything is ready when you arrive.",
+      heading: { lines: ["Three stylists,", "one second floor"], em: "in Zaisan" },
+      body: "Hair, nails, brows and lashes, up one flight of stairs. One person looks after you from start to finish.",
       photo: "A bright, white-walled salon with a hair-washing chair and a tall green plant",
-      caption: "Second floor, the morning-lit work room",
+      caption: "The wash corner. The sun lands here in the morning.",
     },
     services: {
-      heading: { before: "Services ", em: "&", after: " prices" },
+      heading: "The price list",
       note: "Prices include VAT. A {percent}% deposit, paid with QPay, secures your booking.",
       photo: "A hand with a pale, neutral manicure",
       book: "Book",
     },
     team: {
-      heading: { before: "Our ", em: "team", after: "" },
-      body: "A small team, each with years of practice in their own craft.",
+      heading: "Who you'll see",
+      body: "There are only three of us, so by your second visit we'll know your name.",
+    },
+    quote: {
+      text: "“I asked for a fringe on a whim. Temuulen told me to sleep on it. Good advice.”",
+      source: "An invented client of an invented salon",
     },
     visit: {
-      heading: { before: "Visit ", em: "us", after: "" },
+      heading: "Come on up",
       photo: "A round mirror reflecting salon chairs, with hair products in front",
       demoAddress: "Demo address · fictional",
       closed: "Closed",
       call: "Call",
     },
     footer: {
+      signOff: "See you upstairs.",
       manage: "Manage my booking",
       demo: "This is a demo site for a fictional salon. Bookings and payments are not real.",
       madeBy: "Made by: B-Mdj",
@@ -67,15 +71,15 @@ export const en: Dictionary = {
       pay: "Pay {amount} with QPay",
       paying: "Booking…",
     },
-    service: { heading: { before: "What would you like to ", em: "book", after: "?" } },
+    service: { heading: "What would you like to book?" },
     stylist: {
-      heading: { before: "Who would you like to ", em: "see", after: "?" },
+      heading: "Who would you like to see?",
       body: "Stylists for {service}",
       any: "Anyone is fine",
       anyRole: "Whoever is free at that time",
     },
     time: {
-      heading: { before: "Choose a ", em: "day and time", after: "" },
+      heading: "Choose a day and time",
       dayGroup: "Choose a day",
       timeGroup: "Choose a time",
       chooseDay: "Choose a day first",
@@ -105,7 +109,7 @@ export const en: Dictionary = {
       longDate: "{weekday}, {month} {day}",
     },
     details: {
-      heading: { before: "Your ", em: "details", after: "" },
+      heading: "Your details",
       body: "We'll only use this number if something comes up with your booking.",
       held: "This time is being held under your name, so your details can't be changed.",
       name: "Name",
@@ -122,7 +126,7 @@ export const en: Dictionary = {
       },
     },
     deposit: {
-      heading: { before: "Your ", em: "deposit", after: "" },
+      heading: "Your deposit",
       body: "A {percent}% deposit secures your booking. You pay the rest at the salon.",
       service: "Service",
       stylist: "Stylist",
@@ -143,15 +147,15 @@ export const en: Dictionary = {
       demo: "Demo mode: the QR code isn't real and no money moves. The payment confirms itself after a few seconds.",
       results: {
         paid: {
-          heading: { before: "Payment ", em: "received", after: "" },
+          heading: "Payment received",
           body: "We've received your {amount} deposit.",
         },
         late: {
-          heading: { before: "Payment arrived ", em: "too late", after: "" },
+          heading: "Payment arrived too late",
           body: "We were no longer holding this time when your payment arrived, so we couldn't confirm the booking. We'll refund your {amount} deposit. Your reference is {reference}. Please choose a new time.",
         },
         cancelled: {
-          heading: { before: "Booking ", em: "cancelled", after: "" },
+          heading: "Booking cancelled",
           body: "Booking {reference} was cancelled, so please don't pay this invoice. If you already have, we'll refund your {amount} deposit. You can choose a new time.",
         },
       },
@@ -177,7 +181,7 @@ export const en: Dictionary = {
   },
   manage: {
     title: "Manage my booking",
-    heading: { before: "Manage your ", em: "booking", after: "" },
+    heading: "Manage your booking",
     body: "Enter your booking reference and the phone number you booked with.",
     reference: "Booking reference",
     referencePlaceholder: "SV-7K2MQX",
@@ -189,7 +193,7 @@ export const en: Dictionary = {
     },
     find: "Find my booking",
     finding: "Looking…",
-    details: { before: "Your ", em: "booking", after: "" },
+    details: "Your booking",
     status: "Status",
     statuses: {
       PENDING: "Waiting for payment",

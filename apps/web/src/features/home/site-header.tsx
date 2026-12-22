@@ -7,43 +7,28 @@ import { BookButton } from "@/features/booking/book-button";
 import { getPath } from "@/lib/paths";
 import { LanguageSwitch } from "./language-switch";
 import { primaryButton, wrap } from "./layout-classes";
+import { SiteNav } from "./site-nav";
 
-const navItem =
-  "inline-flex min-h-11 items-center text-sm transition-colors duration-300 hover:text-wine motion-reduce:transition-none";
-
+/** The negative `top` lets the padding scroll away, so the bar gets smaller without resizing. */
 export function SiteHeader({ locale, text }: { locale: Locale; text: HomeText }) {
   return (
-    <header className="desk:border-b desk:border-brass/45">
-      <div
-        className={`${wrap} flex flex-wrap items-center gap-x-1.5 pt-3 desk:min-h-[84px] desk:gap-x-10 desk:pt-0`}
-      >
-        <Link
-          href={getPath(locale)}
-          className="mr-auto inline-flex min-h-[52px] items-center"
-        >
-          <Logo name={salon.name[locale]} className="text-[21px] desk:text-[25px]" />
-        </Link>
-        <nav
-          aria-label={text.nav.label}
-          className="order-last mt-1.5 flex w-full gap-[22px] border-t border-brass/45 desk:order-none desk:mt-0 desk:w-auto desk:gap-9 desk:border-0"
-        >
-          <a href="#services" className={navItem}>
-            {text.nav.services}
-          </a>
-          <a href="#team" className={navItem}>
-            {text.nav.team}
-          </a>
-          <BookButton className={navItem}>{text.nav.book}</BookButton>
-        </nav>
-        <div className="flex items-center gap-1.5 desk:gap-5">
+    <>
+      <header className="sticky -top-2 z-10 bg-paper pt-2 desk:-top-6 desk:pt-6">
+        <div className={`${wrap} flex min-h-[60px] items-center gap-1.5 desk:min-h-16 desk:gap-10`}>
+          <Link href={getPath(locale)} className="mr-auto inline-flex min-h-[52px] items-center">
+            <Logo name={salon.name[locale]} className="text-[21px] desk:text-[25px]" />
+          </Link>
+          <SiteNav text={text.nav} className="hidden gap-9 desk:flex" />
           <LanguageSwitch locale={locale} label={text.language} />
           <BookButton
-            className={`${primaryButton} min-h-10 px-3.5 text-[13px] desk:min-h-[46px] desk:px-[22px] desk:text-sm`}
+            className={`${primaryButton} min-h-11 px-3.5 text-[13px] desk:px-[22px] desk:text-sm`}
           >
             {text.bookShort}
           </BookButton>
         </div>
-      </div>
-    </header>
+        <div aria-hidden className="header-line absolute inset-x-0 bottom-0 h-px bg-brass/45" />
+      </header>
+      <SiteNav text={text.nav} className={`${wrap} flex gap-[22px] desk:hidden`} />
+    </>
   );
 }

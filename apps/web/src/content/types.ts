@@ -1,6 +1,6 @@
 import type { ManagedAppointment, ServiceCategory } from "@suvd/shared";
 
-/** A heading with one italic phrase. Spaces around it belong to `before` and `after`. */
+/** A heading with one italic phrase, kept for confirmations. Spaces belong to `before` and `after`. */
 export interface Emphasised {
   before: string;
   em: string;
@@ -19,22 +19,29 @@ export interface CommonText {
 
 /** Each `photo` is alt text. */
 export interface HomeText {
-  nav: { label: string; services: string; team: string; book: string };
+  nav: { label: string; services: string; team: string };
   language: string;
   bookShort: string;
   bookLong: string;
-  hero: { eyebrow: string; heading: Emphasised; body: string; photo: string; caption: string };
+  /** Each entry of `lines` is set on its own line, then `em` in italics. */
+  hero: {
+    heading: { lines: readonly string[]; em: string };
+    body: string;
+    photo: string;
+    caption: string;
+  };
   /** {percent} in `note` */
-  services: { heading: Emphasised; note: string; photo: string; book: string };
-  team: { heading: Emphasised; body: string };
+  services: { heading: string; note: string; photo: string; book: string };
+  team: { heading: string; body: string };
+  quote: { text: string; source: string };
   visit: {
-    heading: Emphasised;
+    heading: string;
     photo: string;
     demoAddress: string;
     closed: string;
     call: string;
   };
-  footer: { manage: string; demo: string; madeBy: string };
+  footer: { signOff: string; manage: string; demo: string; madeBy: string };
 }
 
 export interface BookingText {
@@ -47,11 +54,11 @@ export interface BookingText {
   stepCurrent: string;
   steps: { service: string; stylist: string; time: string; details: string; deposit: string };
   actions: { next: string; back: string; retry: string; pay: string; paying: string };
-  service: { heading: Emphasised };
+  service: { heading: string };
   /** {service} in `body` */
-  stylist: { heading: Emphasised; body: string; any: string; anyRole: string };
+  stylist: { heading: string; body: string; any: string; anyRole: string };
   time: {
-    heading: Emphasised;
+    heading: string;
     dayGroup: string;
     timeGroup: string;
     chooseDay: string;
@@ -69,7 +76,7 @@ export interface BookingText {
     longDate: string;
   };
   details: {
-    heading: Emphasised;
+    heading: string;
     body: string;
     held: string;
     name: string;
@@ -87,7 +94,7 @@ export interface BookingText {
   };
   /** {percent} in `body` and `deposit` */
   deposit: {
-    heading: Emphasised;
+    heading: string;
     body: string;
     service: string;
     stylist: string;
@@ -108,7 +115,7 @@ export interface BookingText {
     trouble: string;
     demo: string;
     /** {amount} {reference} in `body` */
-    results: Record<"paid" | "late" | "cancelled", { heading: Emphasised; body: string }>;
+    results: Record<"paid" | "late" | "cancelled", { heading: string; body: string }>;
     view: string;
     newTime: string;
   };
@@ -128,7 +135,7 @@ export interface BookingText {
 /** The page where customers look up and cancel a booking. */
 export interface ManageText {
   title: string;
-  heading: Emphasised;
+  heading: string;
   body: string;
   reference: string;
   referencePlaceholder: string;
@@ -137,7 +144,7 @@ export interface ManageText {
   errors: { reference: string; phone: string };
   find: string;
   finding: string;
-  details: Emphasised;
+  details: string;
   status: string;
   statuses: Record<ManagedAppointment["status"], string>;
   /** What happened, or would happen on cancelling. {amount} {hours} */

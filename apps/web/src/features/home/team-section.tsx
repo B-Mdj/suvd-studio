@@ -2,43 +2,43 @@ import { team } from "@suvd/shared";
 import type { Locale } from "@suvd/shared";
 import { SectionHeading } from "@/components/section-heading";
 import type { HomeText } from "@/content/types";
-import { getInitials } from "@/lib/initials";
 import { grid, wrap } from "./layout-classes";
+
+/** Stepped across the page, so no two names share an edge. Repeats if the team grows. */
+const positions = [
+  "desk:col-start-1",
+  "ml-12 desk:col-start-7 desk:ml-0 desk:-mt-6",
+  "ml-5 desk:col-start-4 desk:ml-0",
+];
 
 export function TeamSection({ locale, text }: { locale: Locale; text: HomeText["team"] }) {
   return (
     <section
       id="team"
       aria-labelledby="team-heading"
-      className={`${wrap} ${grid} pt-[88px] desk:pt-0 desk:pb-[140px]`}
+      className={`${wrap} scroll-mt-20 pt-28 desk:pt-[200px]`}
     >
-      <div className="desk:col-span-4">
-        <SectionHeading id="team-heading" text={text.heading} />
-        <p className="mt-3 text-sm leading-[1.65] text-muted desk:mt-5 desk:max-w-[300px] desk:leading-[1.7]">
-          {text.body}
-        </p>
-      </div>
-      <ul className="mt-7 desk:col-span-7 desk:col-start-6 desk:mt-0 desk:grid desk:grid-cols-3 desk:gap-8">
-        {team.map((stylist) => (
+      <SectionHeading id="team-heading" className="text-[26px] leading-tight desk:text-[32px]">
+        {text.heading}
+      </SectionHeading>
+      <p className="mt-2 max-w-[300px] text-sm leading-[1.7] text-muted desk:max-w-[360px]">
+        {text.body}
+      </p>
+      <ul className={`${grid} mt-14 flex flex-col gap-y-14 desk:mt-20 desk:gap-y-16`}>
+        {team.map((stylist, index) => (
           <li
             key={stylist.id}
-            className="flex items-start gap-[18px] border-t border-brass/55 py-5 last:border-b desk:flex-col desk:pt-7 desk:pb-0 desk:last:border-b-0"
+            className={`desk:col-span-6 ${positions[index % positions.length] ?? ""}`}
           >
-            <span
-              aria-hidden
-              className="flex size-14 flex-none items-center justify-center rounded-full border border-brass font-display text-xl font-medium tracking-[0.04em] text-wine desk:size-16 desk:text-[22px]"
-            >
-              {getInitials(stylist.name[locale])}
-            </span>
-            <div>
-              <h3 className="font-display text-[22px] leading-[1.2] font-medium desk:text-2xl">
-                {stylist.name[locale]}
-              </h3>
-              <p className="mt-0.5 text-[13px] text-muted desk:mt-1">{stylist.role[locale]}</p>
-              <p className="mt-2 text-sm leading-[1.6] desk:mt-3.5 desk:leading-[1.65]">
-                {stylist.bio[locale]}
-              </p>
-            </div>
+            <h3 className="drift-in font-display text-[44px] leading-none font-light tracking-[-0.015em] whitespace-nowrap text-wine desk:text-[clamp(60px,5.9vw,84px)]">
+              {stylist.name[locale]}
+            </h3>
+            <p className="mt-3 text-sm font-semibold desk:mt-5 desk:ml-1.5">
+              {stylist.role[locale]}
+            </p>
+            <p className="mt-1 max-w-[270px] text-sm leading-[1.7] text-muted desk:ml-1.5 desk:max-w-[320px]">
+              {stylist.bio[locale]}
+            </p>
           </li>
         ))}
       </ul>

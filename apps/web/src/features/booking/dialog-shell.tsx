@@ -38,7 +38,7 @@ export function DialogShell({ label, onClose, onEscape, children }: DialogShellP
         // Not for a drag that started inside, such as selecting text.
         if (pressedBackdrop.current && event.target === event.currentTarget) onClose();
       }}
-      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-wine text-paper transition-[translate] duration-500 ease-out backdrop:bg-[rgba(34,20,24,0.38)] motion-reduce:transition-none desk:w-[480px] desk:shadow-[-24px_0_60px_rgba(30,8,14,0.18)] starting:translate-x-full"
+      className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-wine text-paper transition-[translate] duration-600 ease-settle backdrop:bg-[rgba(34,20,24,0.38)] backdrop:transition-opacity backdrop:duration-600 motion-reduce:transition-none motion-reduce:backdrop:transition-none desk:w-[480px] desk:shadow-[-24px_0_60px_rgba(30,8,14,0.18)] starting:translate-x-full starting:backdrop:opacity-0"
     >
       {children}
     </dialog>

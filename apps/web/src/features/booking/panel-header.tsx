@@ -3,10 +3,7 @@ import type { BookingText } from "@/content/types";
 export function PanelHeader({ text, onClose }: { text: BookingText; onClose: () => void }) {
   return (
     <div className="flex min-h-[66px] items-center justify-between pt-3.5 pr-4 pl-6">
-      <p className="flex items-center gap-2.5 font-display text-xl tracking-[0.01em]">
-        <span aria-hidden className="pearl size-2.5 shadow-[0_0_0_1px_rgb(176_141_87/0.7)]" />
-        {text.title}
-      </p>
+      <p className="font-display text-xl tracking-[0.01em]">{text.title}</p>
       <button
         type="button"
         aria-label={text.close}

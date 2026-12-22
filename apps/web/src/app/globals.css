@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./motion.css";
 
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
@@ -23,6 +24,13 @@
 }
 
 @layer base {
+  /* The side padding of `wrap`. */
+  :root {
+    --spacing-gutter: 1.5rem;
+    @media (width >= theme(--breakpoint-desk)) {
+      --spacing-gutter: 3rem;
+    }
+  }
   /* Not on desktop, where hiding the scrollbar would shift the page beside the drawer. */
   @media (width < theme(--breakpoint-desk)) {
     html:has(dialog[open]) {
@@ -48,10 +56,24 @@
   background-image: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1ece6 45%, #d9cfc6 100%);
 }
 
-/* Meander border, a traditional Mongolian pattern. */
+/* Meander border, a traditional Mongolian pattern. `round` fits a whole number of repeats. */
 @utility meander {
-  height: 10px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 9.5H16M4 9.5V0.5H12V6.5H8V3.5' fill='none' stroke='%23b08d57' stroke-width='.75'/%3E%3C/svg%3E");
+  height: 30px;
+  background-repeat: round no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='30' viewBox='0 0 16 10'%3E%3Cpath d='M0 9.5H16M4 9.5V0.5H12V6.5H8V3.5' fill='none' stroke='%23b08d57' stroke-width='.5'/%3E%3C/svg%3E");
+}
+
+/* Run an element inside `wrap` out to the window's edge. The section must clip its overflow. */
+@utility bleed-left {
+  margin-left: calc(-1 * max(var(--spacing-gutter), 50vw - 572px));
+}
+@utility bleed-right {
+  margin-right: calc(-1 * max(var(--spacing-gutter), 50vw - 572px));
+}
+
+/* Hangs an opening quotation mark outside the text. */
+@utility hang-quote {
+  text-indent: -0.42em;
 }
 
 @utility text-link {

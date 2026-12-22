@@ -1,9 +1,13 @@
 import { useEffect, useRef } from "react";
-import { Emphasis } from "@/components/emphasis";
-import type { Emphasised } from "@/content/types";
+import type { ReactNode } from "react";
+
+interface StepHeadingProps {
+  children: ReactNode;
+  className?: string;
+}
 
 /** Takes focus when its step appears, so screen readers announce the change. */
-export function StepHeading({ text, className }: { text: Emphasised; className?: string }) {
+export function StepHeading({ children, className }: StepHeadingProps) {
   const ref = useRef<HTMLHeadingElement>(null);
   useEffect(() => ref.current?.focus({ preventScroll: true }), []);
 
@@ -11,9 +15,9 @@ export function StepHeading({ text, className }: { text: Emphasised; className?:
     <h2
       ref={ref}
       tabIndex={-1}
-      className={`font-display font-light outline-none ${className ?? "text-[32px] leading-[1.1]"}`}
+      className={`font-display font-light text-balance outline-none ${className ?? "text-[32px] leading-[1.1]"}`}
     >
-      <Emphasis text={text} />
+      {children}
     </h2>
   );
 }

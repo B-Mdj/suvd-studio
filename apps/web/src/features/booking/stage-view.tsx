@@ -21,11 +21,13 @@ export function StageView(props: StepProps) {
   const { state, text } = props;
   const Stage = stages[state.stage];
   return (
-    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pt-5 pb-6">
+    <div className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-6 pt-5 pb-6">
       <div role="alert" className="text-sm leading-[1.5] text-alert not-empty:mb-4">
         {state.notice && text.notices[state.notice]}
       </div>
-      <Stage {...props} />
+      <div className={state.direction === "back" ? "step-back" : "step-forward"}>
+        <Stage {...props} />
+      </div>
     </div>
   );
 }
