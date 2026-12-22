@@ -13,8 +13,8 @@
     {
       "binding": "DB",
       "database_name": "suvd-db",
-      // Replace with the id printed by `wrangler d1 create suvd-db`. Local dev ignores it.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Not a secret. Local dev ignores it.
+      "database_id": "91c9c297-583c-45a0-9e63-8f288afc4cfe",
       "migrations_dir": "migrations"
     }
   ]
