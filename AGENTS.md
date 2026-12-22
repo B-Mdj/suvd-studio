@@ -14,7 +14,7 @@ Demo booking site for a **fictional** beauty salon in Khan-Uul District, Ulaanba
 
 - **All server logic and data live in `apps/api`.** No Next.js route handlers or server actions that touch data. Only the API talks to D1 or QPay.
 - **Prices, durations, hours, stylists, slot and deposit rules come from `packages/shared`.** Never hard-code or recompute them in an app. The API never trusts a price from the client.
-- **All UI text is mn/en in `apps/web/src/content/dictionary.ts`.** The exception is service and stylist text, which is localized in `packages/shared`.
+- **All UI text is in `apps/web/src/content/mn.ts` and `en.ts`**, read through `dictionary.ts`. The exception is service, stylist and contact text, which is localized in `packages/shared`.
 - The web app calls the API only through `apps/web/src/lib/api.ts`, which returns an `ApiResult` and never throws on API errors.
 - A new or changed endpoint starts with its request and response schema in `packages/shared/src/schemas.ts`.
 - The API returns error **codes** (`{ error, fields? }`, see `packages/shared/src/errors.ts`), not sentences. The web app translates them through the dictionary.
