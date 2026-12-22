@@ -1,0 +1,20 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# env and secrets: only the examples are committed
+.env*
+.dev.vars*
+!.env.example
+!.dev.vars.example
+
+# generated types
+next-env.d.ts
+cloudflare-env.d.ts
+worker-configuration.d.ts

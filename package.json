@@ -1,0 +1,26 @@
+{
+  "name": "suvd-studio",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.19.0" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail -n web,api -c magenta,cyan \"npm run dev -w @suvd/web\" \"npm run dev -w @suvd/api\"",
+    "build": "npm run build -w @suvd/api && npm run build -w @suvd/web",
+    "lint": "eslint packages apps/api && npm run lint -w @suvd/web",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run",
+    "db:migrate:local": "npm run db:migrate:local -w @suvd/api",
+    "db:migrate:remote": "npm run db:migrate:remote -w @suvd/api",
+    "deploy:web": "npm run deploy -w @suvd/web --",
+    "deploy:api": "npm run deploy -w @suvd/api --"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "concurrently": "^10.1.0",
+    "eslint": "^9.0.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

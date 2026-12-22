@@ -1,0 +1,13 @@
+# Copy to .dev.vars to override local settings. Every variable is optional in dev.
+
+# Origin allowed by CORS. Defaults to http://localhost:3000 (see wrangler.jsonc).
+# WEB_ORIGIN=http://localhost:3000
+
+# Setting all three switches QPay from MOCK to LIVE.
+# In production, set them with `wrangler secret put`.
+# QPAY_USERNAME=
+# QPAY_PASSWORD=
+# QPAY_INVOICE_CODE=
+
+# Defaults to https://merchant.qpay.mn/v2
+# QPAY_BASE_URL=
