@@ -2,7 +2,7 @@
 
 import type { ServiceId } from "@suvd/shared";
 import type { ReactNode } from "react";
-import { useOpenBooking } from "./booking-context";
+import { useBookingControls } from "./booking-context";
 
 interface BookButtonProps {
   className: string;
@@ -14,13 +14,15 @@ interface BookButtonProps {
 }
 
 export function BookButton({ className, children, serviceId, label }: BookButtonProps) {
-  const openBooking = useOpenBooking();
+  const { open, preload } = useBookingControls();
   return (
     <button
       type="button"
       aria-haspopup="dialog"
       aria-label={label}
-      onClick={() => openBooking(serviceId)}
+      onPointerEnter={preload}
+      onFocus={preload}
+      onClick={() => open(serviceId)}
       className={className}
     >
       {children}

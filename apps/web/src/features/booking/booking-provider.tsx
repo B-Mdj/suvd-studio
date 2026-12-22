@@ -1,12 +1,12 @@
 "use client";
 
-import type { Locale, ServiceId } from "@suvd/shared";
-import { useCallback, useReducer, useState } from "react";
-import type { ReactNode } from "react";
+import type { Locale } from "@suvd/shared";
+import { useMemo, useState } from "react";
+import type { ComponentType, ReactNode } from "react";
 import type { BookingText, CommonText } from "@/content/types";
 import { BookingContext } from "./booking-context";
-import { BookingPanel } from "./booking-panel";
-import { bookingReducer, initialState } from "./booking-state";
+import type { BookingControls } from "./booking-context";
+import type { BookingSessionProps, OpenRequest } from "./booking-session";
 
 interface BookingProviderProps {
   locale: Locale;
@@ -15,32 +15,45 @@ interface BookingProviderProps {
   children: ReactNode;
 }
 
-export function BookingProvider({ locale, text, common, children }: BookingProviderProps) {
-  const [state, dispatch] = useReducer(bookingReducer, initialState);
-  const [isOpen, setIsOpen] = useState(false);
+/** Kept out of the first load: the panel, its state and zod. */
+const loadSession = () => import("./booking-session");
 
-  const openBooking = useCallback((serviceId?: ServiceId) => {
-    dispatch({ type: "opened", serviceId });
-    setIsOpen(true);
-  }, []);
-  const closeBooking = useCallback(() => {
-    dispatch({ type: "closed" });
-    setIsOpen(false);
+export function BookingProvider({ children, ...content }: BookingProviderProps) {
+  const [Session, setSession] = useState<ComponentType<BookingSessionProps> | null>(null);
+  const [request, setRequest] = useState<OpenRequest | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+
+  const controls = useMemo<BookingControls>(() => {
+    const load = async (): Promise<void> => {
+      const { BookingSession } = await loadSession();
+      setSession(() => BookingSession);
+    };
+    return {
+      open: (serviceId) => {
+        setHasFailed(false);
+        setRequest({ serviceId });
+        load().catch(() => {
+          setRequest(null);
+          setHasFailed(true);
+        });
+      },
+      preload: () => {
+        // Opening tries again, and reports it if that fails too.
+        load().catch(() => undefined);
+      },
+    };
   }, []);
 
   return (
-    <BookingContext value={openBooking}>
+    <BookingContext value={controls}>
       {children}
-      {isOpen && (
-        <BookingPanel
-          state={state}
-          dispatch={dispatch}
-          locale={locale}
-          text={text}
-          common={common}
-          onClose={closeBooking}
-        />
-      )}
+      {Session && <Session request={request} onClose={() => setRequest(null)} {...content} />}
+      <div
+        role="alert"
+        className="fixed inset-x-0 bottom-0 z-20 bg-wine text-sm text-paper not-empty:px-6 not-empty:py-4"
+      >
+        {hasFailed && content.text.notices.network}
+      </div>
     </BookingContext>
   );
 }
