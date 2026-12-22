@@ -1,0 +1,46 @@
+import { formatMNT, getService } from "@suvd/shared";
+import { formatLongDate } from "@/lib/dates";
+import { fill, formatAmount } from "@/lib/text";
+import { StepHeading } from "../step-heading";
+import type { StepProps } from "../step-props";
+import { getStylistName } from "../stylist-name";
+import { SummaryRows } from "../summary-rows";
+
+export function ConfirmedStep({ state, locale, text, common }: StepProps) {
+  if (!state.hold) return null;
+  const { request, appointment } = state.hold;
+  const service = getService(request.serviceId);
+  const when = `${formatLongDate(request.date, text.time, common)}, ${request.time}`;
+  const rows = [
+    { label: text.deposit.service, value: service.name[locale] },
+    { label: text.deposit.stylist, value: getStylistName(appointment.stylistId, locale, text) },
+    { label: text.deposit.when, value: when },
+    { label: text.confirmed.paidDeposit, value: formatMNT(appointment.deposit) },
+    { label: text.deposit.balance, value: formatAmount(appointment.balance, service, common) },
+  ];
+
+  return (
+    <div className="pt-7">
+      <span
+        aria-hidden
+        className="pearl block size-7 shadow-[0_0_0_1px_var(--color-brass),0_0_0_7px_rgb(176_141_87/0.18)]"
+      />
+      <StepHeading
+        text={text.confirmed.heading}
+        className="mt-[26px] mb-2 text-[36px] leading-[1.08]"
+      />
+      <p className="mb-[22px] text-sm leading-[1.65] text-paper/80">
+        {fill(text.confirmed.thanks, { name: request.name })}
+      </p>
+      <dl>
+        <SummaryRows rows={rows} />
+      </dl>
+      <p className="mt-[22px] flex items-center justify-between gap-3 rounded-[2px] border border-brass px-[18px] py-4">
+        <span className="text-xs text-paper/80">{text.confirmed.reference}</span>
+        <span className="text-[17px] font-semibold tracking-[0.08em] tabular-nums">
+          {appointment.reference}
+        </span>
+      </p>
+    </div>
+  );
+}

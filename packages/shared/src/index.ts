@@ -1,6 +1,7 @@
 export * from "./types";
 export * from "./services";
 export * from "./team";
+export * from "./salon";
 export * from "./hours";
 export * from "./slots";
 export * from "./deposit";

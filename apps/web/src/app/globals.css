@@ -3,4 +3,57 @@
 @theme {
   --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Cormorant Variable", ui-serif, Georgia, serif;
+
+  --breakpoint-desk: 56.25rem;
+
+  --color-wine: #5b1a2b;
+  --color-wine-dark: #3e0f1c;
+  --color-wine-deep: #561727;
+  --color-paper: #fbfaf8;
+  --color-ink: #222222;
+  --color-muted: #5e5653;
+  --color-muted-strong: #4a4240;
+  --color-blush: #ede4e1;
+  --color-blush-deep: #e2d6d2;
+  --color-brass: #b08d57;
+  --color-brass-light: #e3cba0;
+  --color-alert: #f4c9bd;
+}
+
+@layer base {
+  /* Not on desktop, where hiding the scrollbar would shift the page beside the drawer. */
+  @media (width < theme(--breakpoint-desk)) {
+    html:has(dialog[open]) {
+      overflow: hidden;
+    }
+  }
+  button:not(:disabled, [aria-disabled="true"]) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+@utility pearl {
+  border-radius: 50%;
+  background-image: radial-gradient(circle at 35% 30%, #ffffff 0%, #f1ece6 45%, #d9cfc6 100%);
+}
+
+/* Meander border, a traditional Mongolian pattern. */
+@utility meander {
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M0 9.5H16M4 9.5V0.5H12V6.5H8V3.5' fill='none' stroke='%23b08d57' stroke-width='.75'/%3E%3C/svg%3E");
+}
+
+@utility text-link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-brass);
+  text-underline-offset: 5px;
 }
