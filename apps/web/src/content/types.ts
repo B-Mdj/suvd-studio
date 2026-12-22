@@ -17,16 +17,23 @@ export interface CommonText {
   weekdays: readonly string[];
 }
 
+/** Each `photo` is alt text. */
 export interface HomeText {
   nav: { label: string; services: string; team: string; book: string };
   language: string;
   bookShort: string;
   bookLong: string;
-  hero: { eyebrow: string; heading: Emphasised; body: string; caption: string };
+  hero: { eyebrow: string; heading: Emphasised; body: string; photo: string; caption: string };
   /** {percent} in `note` */
-  services: { heading: Emphasised; note: string; book: string };
+  services: { heading: Emphasised; note: string; photo: string; book: string };
   team: { heading: Emphasised; body: string };
-  visit: { heading: Emphasised; demoAddress: string; closed: string; call: string };
+  visit: {
+    heading: Emphasised;
+    photo: string;
+    demoAddress: string;
+    closed: string;
+    call: string;
+  };
   footer: { demo: string; madeBy: string };
 }
 

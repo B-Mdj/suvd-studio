@@ -20,11 +20,13 @@ export const en: Dictionary = {
       eyebrow: "Hair, nails, brows · Khan-Uul District",
       heading: { before: "", em: "Calm,", after: " careful beauty in Khan-Uul" },
       body: "Unhurried, attentive care. Book ahead, and everything is ready when you arrive.",
+      photo: "A bright, white-walled salon with a hair-washing chair and a tall green plant",
       caption: "Second floor, the morning-lit work room",
     },
     services: {
       heading: { before: "Services ", em: "&", after: " prices" },
       note: "Prices include VAT. A {percent}% deposit, paid with QPay, secures your booking.",
+      photo: "A hand with a pale, neutral manicure",
       book: "Book",
     },
     team: {
@@ -33,6 +35,7 @@ export const en: Dictionary = {
     },
     visit: {
       heading: { before: "Visit ", em: "us", after: "" },
+      photo: "A round mirror reflecting salon chairs, with hair products in front",
       demoAddress: "Demo address · fictional",
       closed: "Closed",
       call: "Call",

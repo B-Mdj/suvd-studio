@@ -1,6 +1,7 @@
 import { DEPOSIT_PERCENT, services } from "@suvd/shared";
 import type { Locale, ServiceCategory } from "@suvd/shared";
-import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import Image from "next/image";
+import manicure from "@/assets/manicure.webp";
 import { SectionHeading } from "@/components/section-heading";
 import type { CommonText, HomeText } from "@/content/types";
 import { fill } from "@/lib/text";
@@ -29,7 +30,12 @@ export function ServicesSection({ locale, text, common }: ServicesSectionProps) 
           <p className="mt-3 text-[13px] leading-[1.6] text-muted desk:mt-5 desk:max-w-[300px] desk:text-sm desk:leading-[1.7]">
             {fill(text.note, { percent: DEPOSIT_PERCENT })}
           </p>
-          <PhotoPlaceholder className="mt-16 hidden aspect-3/4 w-[78%] desk:block" />
+          <Image
+            src={manicure}
+            alt={text.photo}
+            unoptimized
+            className="mt-16 hidden aspect-3/4 w-[78%] bg-blush object-cover desk:block"
+          />
         </div>
         <div className="desk:col-span-7 desk:col-start-6">
           {categories.map((category) => (
@@ -54,7 +60,14 @@ export function ServicesSection({ locale, text, common }: ServicesSectionProps) 
           ))}
         </div>
       </div>
-      <PhotoPlaceholder className="mt-20 mr-10 aspect-square desk:hidden" />
+      <div className="mt-20 mr-10 desk:hidden">
+        <Image
+          src={manicure}
+          alt={text.photo}
+          unoptimized
+          className="aspect-square w-full bg-blush object-cover"
+        />
+      </div>
     </section>
   );
 }

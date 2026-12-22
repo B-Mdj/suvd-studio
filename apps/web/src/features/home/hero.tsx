@@ -1,5 +1,6 @@
+import Image from "next/image";
+import salonInterior from "@/assets/salon-interior.webp";
 import { Emphasis } from "@/components/emphasis";
-import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import type { HomeText } from "@/content/types";
 import { BookButton } from "@/features/booking/book-button";
 import { grid, primaryButton, wrap } from "./layout-classes";
@@ -29,7 +30,13 @@ export function Hero({ text }: { text: HomeText }) {
         </BookButton>
       </div>
       <figure className="mt-14 -mr-6 ml-6 desk:col-span-6 desk:col-start-7 desk:m-0">
-        <PhotoPlaceholder className="aspect-4/5 w-full" />
+        <Image
+          src={salonInterior}
+          alt={hero.photo}
+          preload
+          unoptimized
+          className="aspect-4/5 w-full bg-blush object-cover"
+        />
         <figcaption className="mt-2.5 pr-6 text-xs text-muted desk:mt-3 desk:pr-0 desk:text-right desk:text-[13px]">
           {hero.caption}
         </figcaption>

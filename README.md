@@ -92,6 +92,14 @@ npx wrangler secret put QPAY_INVOICE_CODE
 
 `QPAY_BASE_URL` defaults to `https://merchant.qpay.mn/v2`. The live client has **not** been tested against a real account: check `apps/api/src/lib/qpay-live.ts` against [developer.qpay.mn](https://developer.qpay.mn) first.
 
+## Photo credits
+
+Free to use under the [Unsplash License](https://unsplash.com/license), stored in `apps/web/src/assets`:
+
+- [Salon interior](https://unsplash.com/photos/a-room-with-a-chair-sink-and-a-plant-in-it-Ui6DZ9A1eXU) by Daniel
+- [Manicure](https://unsplash.com/photos/persons-hand-with-white-manicure-DtoWpHt2_d8) by Ellie Eshaghi
+- [Salon mirror](https://unsplash.com/photos/black-and-silver-office-rolling-chair-beside-mirror-gI9rvJK61L8) by Giorgio Trovato
+
 ## Known limits
 
 - A payment made after the 15-minute hold is still recorded as paid, so it can overlap a newer booking for the same slot.

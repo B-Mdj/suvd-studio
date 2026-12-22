@@ -1,5 +1,7 @@
 import { salon } from "@suvd/shared";
 import type { Locale } from "@suvd/shared";
+import Image from "next/image";
+import salonMirror from "@/assets/salon-mirror.webp";
 import { SectionHeading } from "@/components/section-heading";
 import type { CommonText, HomeText } from "@/content/types";
 import { getHoursRows } from "./hours-rows";
@@ -18,7 +20,12 @@ export function VisitSection({ locale, text, common }: VisitSectionProps) {
       className="mt-[88px] bg-blush py-14 desk:mt-0 desk:py-[120px]"
     >
       <div className={`${wrap} ${grid} desk:items-center`}>
-        <div aria-hidden className="hidden aspect-5/4 bg-blush-deep desk:col-span-5 desk:block" />
+        <Image
+          src={salonMirror}
+          alt={text.photo}
+          unoptimized
+          className="hidden aspect-5/4 w-full bg-blush-deep object-cover desk:col-span-5 desk:block"
+        />
         <div className="desk:col-span-5 desk:col-start-7">
           <SectionHeading id="visit-heading" text={text.heading} />
           <address className="mt-6 text-[15px] leading-[1.7] not-italic desk:mt-7 desk:text-base desk:leading-[1.75]">
