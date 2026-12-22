@@ -122,6 +122,34 @@ describe("payment", () => {
   });
 });
 
+describe("a payment that did not lead to a booking", () => {
+  const late = run([{ type: "paymentRejected", reason: "late" }], waiting);
+
+  it.each(["newTimeRequested", "closed"] as const)("lets go of the hold on %s", (type) => {
+    const state = run([{ type }], late);
+    expect(state).toMatchObject({ stage: "time", payment: "idle", hold: null });
+    expect(state.draft).toMatchObject({ serviceId: "womens-cut", name: "Сараа", time: null });
+  });
+
+  it("makes a new booking even if the same time is chosen again", () => {
+    const state = run(
+      [
+        { type: "newTimeRequested" },
+        { type: "timeSelected", time: "14:00" },
+        { type: "paymentRequested" },
+      ],
+      late,
+    );
+    expect(state.payment).toBe("creating");
+  });
+});
+
+it("explains a rate-limited booking", () => {
+  const failure = { kind: "rateLimited" } as const;
+  const state = run([...toDeposit, { type: "paymentRequested" }, { type: "holdFailed", failure }]);
+  expect(state).toMatchObject({ stage: "deposit", payment: "idle", notice: "rateLimited" });
+});
+
 describe("a held slot", () => {
   it("restores the held details when its time is chosen again", () => {
     const state = run(

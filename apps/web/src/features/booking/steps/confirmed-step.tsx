@@ -1,6 +1,9 @@
 import { formatMNT, getService } from "@suvd/shared";
+import Link from "next/link";
 import { formatLongDate } from "@/lib/dates";
+import { getPath } from "@/lib/paths";
 import { fill, formatAmount } from "@/lib/text";
+import { quietButton } from "../panel-styles";
 import { StepHeading } from "../step-heading";
 import type { StepProps } from "../step-props";
 import { getStylistName } from "../stylist-name";
@@ -41,6 +44,12 @@ export function ConfirmedStep({ state, locale, text, common }: StepProps) {
           {appointment.reference}
         </span>
       </p>
+      <Link
+        href={getPath(locale, "/booking")}
+        className={`${quietButton} mt-3 inline-flex min-h-11 items-center`}
+      >
+        {text.confirmed.manage}
+      </Link>
     </div>
   );
 }

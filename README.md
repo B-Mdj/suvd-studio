@@ -27,7 +27,12 @@ All server logic and data live in the API; the web app has no data access of its
 | `GET /health` | Liveness |
 | `GET /availability?serviceId&stylistId&date` | Free start times. `stylistId` may be `any` |
 | `POST /appointments` | Holds a slot for 15 minutes and creates the deposit invoice. 409 if taken |
-| `POST /payments/check` | Checks an invoice and marks its appointment paid |
+| `POST /appointments/lookup` | Finds a booking by reference and phone number |
+| `POST /appointments/:reference/cancel` | Cancels a booking and frees its slot. Refunds the deposit with more than 24 hours' notice |
+| `POST /payments/check` | Checks an invoice and records its payment. The browser polls this |
+| `POST /payments/callback` | Called by QPay (or the mock) once an invoice is paid |
+
+Booking, looking up, cancelling and checking payments are rate limited per IP, and answer 429 `RATE_LIMITED`.
 
 Errors look like `{ "error": "SLOT_TAKEN" }` or `{ "error": "VALIDATION", "fields": { "date": "closedDay" } }`.
 
@@ -71,13 +76,26 @@ If the token can reach more than one Cloudflare account, also add `account_id` t
 To deploy by hand:
 
 ```sh
-npm run deploy:api -- --var WEB_ORIGIN:https://suvd-web.<subdomain>.workers.dev
+npm run deploy:api -- --var WEB_ORIGIN:https://suvd-web.<subdomain>.workers.dev --var API_ORIGIN:https://suvd-api.<subdomain>.workers.dev
 NEXT_PUBLIC_API_URL=https://suvd-api.<subdomain>.workers.dev npm run deploy:web
 ```
 
-Without `--var`, the API deploys with the dev origin and browsers will block calls from the live site.
+Without `--var`, the API deploys with the dev origins: browsers will block calls from the live site, and QPay will be given a localhost callback URL.
 
 ## Payments: mock and live QPay
+
+Payments are confirmed by QPay's callback, with the browser's polling as a fallback. The callback needs a secret of at least 32 characters. This creates a random one without showing it:
+
+```sh
+cd apps/api
+node -e "process.stdout.write(crypto.randomBytes(32).toString('hex'))" | npx wrangler secret put PAYMENT_CALLBACK_SECRET
+```
+
+A shorter one stops the API from starting. With none, the callback is turned off: mock mode relies on polling, and live mode does not start. For local development, set it in `apps/api/.dev.vars`.
+
+The secret never leaves the API. Each callback URL carries an HMAC of its own booking reference, and the callback only makes the API ask QPay whether the invoice is paid.
+
+If a payment arrives after the 15-minute hold and someone else has taken the slot, the booking becomes `PAYMENT_AFTER_EXPIRY` with its refund marked `DUE`.
 
 **Mock (default).** No QPay account needed. The invoice id contains its creation time, and the invoice counts as paid 6 seconds later.
 
@@ -102,7 +120,6 @@ Free to use under the [Unsplash License](https://unsplash.com/license), stored i
 
 ## Known limits
 
-- A payment made after the 15-minute hold is still recorded as paid, so it can overlap a newer booking for the same slot.
-- Payment is only confirmed when the browser polls `/payments/check`; there is no QPay callback route.
-- There is no rate limiting, so the public booking endpoint could be used to fill the calendar with holds.
+- Refunds marked `DUE` have to be sent by hand, and there is no staff screen that lists them. This covers late payments, and cancellations that QPay refuses to refund: it documents refunds for card payments only.
+- Rate limits are counted per Cloudflare location, so they are approximate.
 - About a quarter of start times are marked busy by a hash, to make the demo calendar look used.

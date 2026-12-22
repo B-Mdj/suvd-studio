@@ -6,9 +6,32 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
   "vars": {
-    // Dev value. Production passes `--var WEB_ORIGIN:https://...` on deploy.
-    "WEB_ORIGIN": "http://localhost:3000"
+    // Dev values. Production passes `--var WEB_ORIGIN:https://...` and API_ORIGIN on deploy.
+    "WEB_ORIGIN": "http://localhost:3000",
+    "API_ORIGIN": "http://localhost:8787"
   },
+  // Lets the mock QPay call this Worker's own payment callback.
+  "services": [{ "binding": "SELF", "service": "suvd-api" }],
+  // Per client IP. Each namespace_id must be unique in the Cloudflare account.
+  "ratelimits": [
+    {
+      "name": "BOOKING_LIMITER",
+      "namespace_id": "7101",
+      "simple": { "limit": 10, "period": 60 }
+    },
+    {
+      // One browser polls 30 times a minute, and mobile customers can share an IP.
+      "name": "PAYMENT_CHECK_LIMITER",
+      "namespace_id": "7102",
+      "simple": { "limit": 120, "period": 60 }
+    },
+    {
+      // Looking up and cancelling: slows down guessing references and phone numbers.
+      "name": "MANAGE_LIMITER",
+      "namespace_id": "7103",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

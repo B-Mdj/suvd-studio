@@ -1,4 +1,4 @@
-import type { ServiceCategory } from "@suvd/shared";
+import type { ManagedAppointment, ServiceCategory } from "@suvd/shared";
 
 /** A heading with one italic phrase. Spaces around it belong to `before` and `after`. */
 export interface Emphasised {
@@ -34,7 +34,7 @@ export interface HomeText {
     closed: string;
     call: string;
   };
-  footer: { demo: string; madeBy: string };
+  footer: { manage: string; demo: string; madeBy: string };
 }
 
 export interface BookingText {
@@ -96,6 +96,7 @@ export interface BookingText {
     total: string;
     deposit: string;
     balance: string;
+    /** {hours} */
     refund: string;
   };
   qpay: {
@@ -106,10 +107,10 @@ export interface BookingText {
     waiting: string;
     trouble: string;
     demo: string;
-    paid: Emphasised;
-    /** {amount} */
-    received: string;
+    /** {amount} {reference} in `body` */
+    results: Record<"paid" | "late" | "cancelled", { heading: Emphasised; body: string }>;
     view: string;
+    newTime: string;
   };
   confirmed: {
     heading: Emphasised;
@@ -117,10 +118,40 @@ export interface BookingText {
     thanks: string;
     paidDeposit: string;
     reference: string;
+    manage: string;
     home: string;
     again: string;
   };
-  notices: Record<"slotTaken" | "timeInvalid" | "network" | "server", string>;
+  notices: Record<"slotTaken" | "timeInvalid" | "rateLimited" | "network" | "server", string>;
+}
+
+/** The page where customers look up and cancel a booking. */
+export interface ManageText {
+  title: string;
+  heading: Emphasised;
+  body: string;
+  reference: string;
+  referencePlaceholder: string;
+  phone: string;
+  phonePlaceholder: string;
+  errors: { reference: string; phone: string };
+  find: string;
+  finding: string;
+  details: Emphasised;
+  status: string;
+  statuses: Record<ManagedAppointment["status"], string>;
+  /** What happened, or would happen on cancelling. {amount} {hours} */
+  messages: Record<
+    "refundable" | "kept" | "unpaid" | "started" | "expired" | "refunded" | "refundDue",
+    string
+  > & { cancelledKept: string; cancelledUnpaid: string };
+  cancel: string;
+  confirm: string;
+  confirmYes: string;
+  confirmNo: string;
+  cancelling: string;
+  another: string;
+  failures: Record<"notFound" | "cannotCancel" | "rateLimited" | "network" | "server", string>;
 }
 
 export interface Dictionary {
@@ -128,4 +159,5 @@ export interface Dictionary {
   common: CommonText;
   home: HomeText;
   booking: BookingText;
+  manage: ManageText;
 }

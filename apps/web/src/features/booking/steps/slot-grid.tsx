@@ -12,14 +12,14 @@ interface SlotGridProps {
 
 const slotStyles = {
   free: "border-paper/45",
-  selected: "border-brass bg-brass font-semibold text-wine",
+  selected: "border-brass-selected bg-brass-selected font-semibold text-wine",
   taken: "cursor-not-allowed border-dashed border-paper/35 text-paper/55 line-through",
   pending: "cursor-not-allowed border-paper/20 text-paper/45",
 } as const;
 
 const legend = [
   { key: "free", swatch: "border border-paper/55" },
-  { key: "selected", swatch: "bg-brass" },
+  { key: "selected", swatch: "bg-brass-selected" },
   { key: "taken", swatch: "border border-dashed border-paper/35" },
 ] as const;
 

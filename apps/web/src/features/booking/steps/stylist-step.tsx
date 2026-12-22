@@ -42,7 +42,7 @@ export function StylistStep({ state, dispatch, locale, text }: StepProps) {
           >
             <span
               aria-hidden
-              className="flex size-[46px] flex-none items-center justify-center rounded-full border border-paper/55 font-display text-lg font-medium tracking-[0.04em] group-aria-pressed:border-brass group-aria-pressed:bg-brass group-aria-pressed:text-wine"
+              className="flex size-[46px] flex-none items-center justify-center rounded-full border border-paper/55 font-display text-lg font-medium tracking-[0.04em] group-aria-pressed:border-brass-selected group-aria-pressed:bg-brass-selected group-aria-pressed:text-wine"
             >
               {option.id === "any" ? (
                 <span className="pearl size-2.5" />

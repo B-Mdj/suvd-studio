@@ -1,12 +1,21 @@
 import type { Locale } from "@suvd/shared";
 import Link from "next/link";
+import { getPath } from "@/lib/paths";
+import type { Path } from "@/lib/paths";
 
 const options = [
-  { locale: "mn", href: "/", short: "MN", name: "Монгол" },
-  { locale: "en", href: "/en", short: "EN", name: "English" },
-] as const satisfies readonly { locale: Locale; href: string; short: string; name: string }[];
+  { locale: "mn", short: "MN", name: "Монгол" },
+  { locale: "en", short: "EN", name: "English" },
+] as const satisfies readonly { locale: Locale; short: string; name: string }[];
 
-export function LanguageSwitch({ locale, label }: { locale: Locale; label: string }) {
+interface LanguageSwitchProps {
+  locale: Locale;
+  label: string;
+  /** The current page, so switching stays on it. */
+  path?: Path;
+}
+
+export function LanguageSwitch({ locale, label, path }: LanguageSwitchProps) {
   return (
     <ul aria-label={label} className="flex items-center text-xs desk:text-[13px]">
       {options.map((option) => (
@@ -15,7 +24,7 @@ export function LanguageSwitch({ locale, label }: { locale: Locale; label: strin
           className="flex items-center desk:not-first:before:text-brass desk:not-first:before:content-['/'/'']"
         >
           <Link
-            href={option.href}
+            href={getPath(option.locale, path)}
             lang={option.locale}
             aria-label={`${option.short}, ${option.name}`}
             aria-current={option.locale === locale ? "true" : undefined}

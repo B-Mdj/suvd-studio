@@ -2,6 +2,8 @@
 const ALPHABET = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ";
 const LENGTH = 6;
 
+export const REFERENCE_REGEX = /^SV-[2-9A-HJ-NP-Z]{6}$/;
+
 /** Booking reference, e.g. "SV-7K2MQX". */
 export function makeRef(): string {
   const bytes = crypto.getRandomValues(new Uint8Array(LENGTH));

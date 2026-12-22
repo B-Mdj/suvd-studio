@@ -3,6 +3,7 @@ import type { CreateAppointment, CreateAppointmentResponse, ServiceId } from "@s
 import type { BookingText } from "@/content/types";
 import type { ApiFailure } from "@/lib/api";
 import { getDetailErrors } from "./detail-errors";
+import { abandonHold, failHold } from "./payment-transitions";
 
 export const steps = ["service", "stylist", "time", "details", "deposit"] as const;
 export type Step = (typeof steps)[number];
@@ -18,6 +19,9 @@ export interface Draft extends Record<DetailField, string> {
   time: string | null;
 }
 
+/** Why a payment did not lead to a booking. */
+export type PaymentRejection = "late" | "cancelled";
+
 /** An appointment the API has reserved, and what was sent to get it. */
 export interface Hold {
   request: CreateAppointment;
@@ -28,7 +32,7 @@ export interface BookingState {
   stage: Step | "confirmed";
   draft: Draft;
   hold: Hold | null;
-  payment: "idle" | "creating" | "waiting" | "paid";
+  payment: "idle" | "creating" | "waiting" | "paid" | PaymentRejection;
   showErrors: boolean;
   notice: Notice | null;
 }
@@ -49,6 +53,8 @@ export type BookingAction =
   | { type: "holdFailed"; failure: ApiFailure }
   | { type: "paymentCancelled" }
   | { type: "paymentReceived" }
+  | { type: "paymentRejected"; reason: PaymentRejection }
+  | { type: "newTimeRequested" }
   | { type: "confirmationOpened" }
   | { type: "restarted" };
 
@@ -121,6 +127,7 @@ function open(state: BookingState, serviceId: ServiceId | undefined): BookingSta
 function close(state: BookingState): BookingState {
   if (state.stage === "confirmed") return initialState;
   if (state.payment === "paid") return { ...state, stage: "confirmed", payment: "idle" };
+  if (state.payment === "late" || state.payment === "cancelled") return abandonHold(state);
   // "creating" carries on, so a hold made while closed is not lost.
   return state.payment === "waiting" ? { ...state, payment: "idle" } : state;
 }
@@ -138,21 +145,6 @@ function goBack(state: BookingState): BookingState {
   if (state.stage === "confirmed") return state;
   const previous = steps[steps.indexOf(state.stage) - 1];
   return previous ? { ...state, stage: previous, notice: null } : state;
-}
-
-function failHold(state: BookingState, failure: ApiFailure): BookingState {
-  const idle: BookingState = { ...state, payment: "idle" };
-  const chooseTime = (notice: Notice): BookingState => ({
-    ...idle,
-    stage: "time",
-    draft: { ...state.draft, time: null },
-    notice,
-  });
-  if (failure.kind === "slotTaken") return chooseTime("slotTaken");
-  if (failure.kind === "validation" && (failure.fields.date || failure.fields.time)) {
-    return chooseTime("timeInvalid");
-  }
-  return { ...idle, notice: failure.kind === "network" ? "network" : "server" };
 }
 
 export function bookingReducer(state: BookingState, action: BookingAction): BookingState {
@@ -191,6 +183,10 @@ export function bookingReducer(state: BookingState, action: BookingAction): Book
       return { ...state, payment: "idle" };
     case "paymentReceived":
       return state.payment === "waiting" ? { ...state, payment: "paid" } : state;
+    case "paymentRejected":
+      return state.payment === "waiting" ? { ...state, payment: action.reason } : state;
+    case "newTimeRequested":
+      return abandonHold(state);
     case "confirmationOpened":
       return { ...state, stage: "confirmed", payment: "idle" };
     case "restarted":

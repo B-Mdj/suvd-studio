@@ -3,6 +3,10 @@
 # Origin allowed by CORS. Defaults to http://localhost:3000 (see wrangler.jsonc).
 # WEB_ORIGIN=http://localhost:3000
 
+# Lets QPay (or the mock) confirm payments through /payments/callback. 32+ characters.
+# Without it, only the browser's polling confirms them. Required for live QPay.
+# PAYMENT_CALLBACK_SECRET=
+
 # Setting all three switches QPay from MOCK to LIVE.
 # In production, set them with `wrangler secret put`.
 # QPAY_USERNAME=

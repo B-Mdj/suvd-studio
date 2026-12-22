@@ -3,6 +3,7 @@ import {
   availabilityResponseSchema,
   checkPaymentResponseSchema,
   createAppointmentResponseSchema,
+  managedAppointmentSchema,
 } from "@suvd/shared";
 import type {
   ApiErrorCode,
@@ -13,12 +14,15 @@ import type {
   CreateAppointment,
   CreateAppointmentResponse,
   FieldIssue,
+  LookupAppointment,
+  ManagedAppointment,
 } from "@suvd/shared";
 import type { z } from "zod";
 import { API_URL } from "./env";
 
 export type ApiFailure =
   | { kind: "slotTaken" }
+  | { kind: "rateLimited" }
   | { kind: "validation"; fields: Record<string, FieldIssue> }
   | { kind: "http"; status: number; code: ApiErrorCode }
   /** The response did not match the shared contract. */
@@ -35,6 +39,8 @@ function toFailure(status: number, body: unknown): ApiFailure {
   switch (error) {
     case "SLOT_TAKEN":
       return { kind: "slotTaken" };
+    case "RATE_LIMITED":
+      return { kind: "rateLimited" };
     case "VALIDATION":
       return { kind: "validation", fields: fields ?? {} };
     default:
@@ -103,4 +109,18 @@ export function checkPayment(
   signal?: AbortSignal,
 ): Promise<ApiResult<CheckPaymentResponse>> {
   return request("/payments/check", checkPaymentResponseSchema, postJson(input, signal));
+}
+
+export function lookupAppointment(
+  customer: LookupAppointment,
+): Promise<ApiResult<ManagedAppointment>> {
+  return request("/appointments/lookup", managedAppointmentSchema, postJson(customer));
+}
+
+export function cancelAppointment({
+  reference,
+  phone,
+}: LookupAppointment): Promise<ApiResult<ManagedAppointment>> {
+  const path = `/appointments/${encodeURIComponent(reference)}/cancel`;
+  return request(path, managedAppointmentSchema, postJson({ phone }));
 }

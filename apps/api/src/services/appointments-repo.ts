@@ -1,13 +1,8 @@
 import { env } from "cloudflare:workers";
-import { paymentStatusSchema, toMinutes } from "@suvd/shared";
-import type { Interval, PaymentStatus, ServiceId, StylistId } from "@suvd/shared";
+import { toMinutes } from "@suvd/shared";
+import type { Interval, ServiceId, StylistId } from "@suvd/shared";
 import { z } from "zod";
-
-/** How long an unpaid appointment keeps its slot. */
-const HOLD_MS = 15 * 60 * 1000;
-
-const START_MINUTES =
-  "(CAST(substr(start_time, 1, 2) AS INTEGER) * 60 + CAST(substr(start_time, 4, 2) AS INTEGER))";
+import { getHoldCutoff, holdsSlot, startMinutes } from "./appointment-sql";
 
 export interface NewAppointment {
   reference: string;
@@ -33,12 +28,6 @@ const bookedRowSchema = z.object({
   duration_min: z.number(),
 });
 
-const paymentRowSchema = z.object({
-  reference: z.string(),
-  deposit: z.number(),
-  status: paymentStatusSchema,
-});
-
 /** Appointments that still hold their slot: PAID, or PENDING within the hold window. */
 export async function findBooked(
   stylistIds: readonly StylistId[],
@@ -49,9 +38,9 @@ export async function findBooked(
   const { results } = await env.DB.prepare(
     `SELECT stylist_id, start_time, duration_min FROM appointments
      WHERE stylist_id IN (${placeholders}) AND date = ?
-       AND (status = 'PAID' OR created_at > ?)`,
+       AND ${holdsSlot("appointments", "?")}`,
   )
-    .bind(...stylistIds, date, now.getTime() - HOLD_MS)
+    .bind(...stylistIds, date, getHoldCutoff(now))
     .all();
 
   return z
@@ -78,9 +67,9 @@ export async function insertIfFree(appointment: NewAppointment, now: Date): Prom
      WHERE NOT EXISTS (
        SELECT 1 FROM appointments
        WHERE stylist_id = ?3 AND date = ?4
-         AND (status = 'PAID' OR created_at > ?13)
-         AND ${START_MINUTES} < ?15
-         AND ${START_MINUTES} + duration_min > ?14
+         AND ${holdsSlot("appointments", "?13")}
+         AND ${startMinutes("appointments")} < ?15
+         AND ${startMinutes("appointments")} + duration_min > ?14
      )`,
   )
     .bind(
@@ -96,7 +85,7 @@ export async function insertIfFree(appointment: NewAppointment, now: Date): Prom
       appointment.price,
       appointment.deposit,
       now.getTime(),
-      now.getTime() - HOLD_MS,
+      getHoldCutoff(now),
       start,
       start + appointment.durationMin,
     )
@@ -112,25 +101,4 @@ export async function setInvoiceId(reference: string, invoiceId: string): Promis
 
 export async function deleteAppointment(reference: string): Promise<void> {
   await env.DB.prepare("DELETE FROM appointments WHERE reference = ?").bind(reference).run();
-}
-
-export interface PaymentRecord {
-  reference: string;
-  deposit: number;
-  status: PaymentStatus;
-}
-
-export async function findByInvoiceId(invoiceId: string): Promise<PaymentRecord | null> {
-  const row = await env.DB.prepare(
-    "SELECT reference, deposit, status FROM appointments WHERE invoice_id = ?",
-  )
-    .bind(invoiceId)
-    .first();
-  return row ? paymentRowSchema.parse(row) : null;
-}
-
-export async function markPaid(reference: string): Promise<void> {
-  await env.DB.prepare("UPDATE appointments SET status = 'PAID' WHERE reference = ?")
-    .bind(reference)
-    .run();
 }

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import type { HomeText } from "@/content/types";
 import { BookButton } from "@/features/booking/book-button";
+import { getPath } from "@/lib/paths";
 import { LanguageSwitch } from "./language-switch";
 import { primaryButton, wrap } from "./layout-classes";
 
@@ -17,7 +18,7 @@ export function SiteHeader({ locale, text }: { locale: Locale; text: HomeText })
         className={`${wrap} flex flex-wrap items-center gap-x-1.5 pt-3 desk:min-h-[84px] desk:gap-x-10 desk:pt-0`}
       >
         <Link
-          href={locale === "mn" ? "/" : "/en"}
+          href={getPath(locale)}
           className="mr-auto inline-flex min-h-[52px] items-center"
         >
           <Logo name={salon.name[locale]} className="text-[21px] desk:text-[25px]" />

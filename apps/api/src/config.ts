@@ -4,6 +4,8 @@ import { z } from "zod";
 const configSchema = z
   .object({
     WEB_ORIGIN: z.url(),
+    API_ORIGIN: z.url(),
+    PAYMENT_CALLBACK_SECRET: z.string().min(32).optional(),
     QPAY_BASE_URL: z.url().default("https://merchant.qpay.mn/v2"),
     QPAY_USERNAME: z.string().min(1).optional(),
     QPAY_PASSWORD: z.string().min(1).optional(),
@@ -11,9 +13,17 @@ const configSchema = z
   })
   .transform((vars, ctx) => {
     const { QPAY_USERNAME, QPAY_PASSWORD, QPAY_INVOICE_CODE } = vars;
-    const base = { webOrigin: new URL(vars.WEB_ORIGIN).origin };
+    const base = {
+      webOrigin: new URL(vars.WEB_ORIGIN).origin,
+      apiOrigin: new URL(vars.API_ORIGIN).origin,
+      callbackSecret: vars.PAYMENT_CALLBACK_SECRET ?? null,
+    };
 
     if (QPAY_USERNAME && QPAY_PASSWORD && QPAY_INVOICE_CODE) {
+      if (!base.callbackSecret) {
+        ctx.addIssue({ code: "custom", message: "Live QPay needs PAYMENT_CALLBACK_SECRET" });
+        return z.NEVER;
+      }
       return {
         ...base,
         qpay: {
@@ -22,7 +32,6 @@ const configSchema = z
           username: QPAY_USERNAME,
           password: QPAY_PASSWORD,
           invoiceCode: QPAY_INVOICE_CODE,
-          callbackUrl: base.webOrigin,
         },
       };
     }

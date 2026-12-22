@@ -1,4 +1,10 @@
-import { DEPOSIT_PERCENT, formatMNT, getService, splitPrice } from "@suvd/shared";
+import {
+  DEPOSIT_PERCENT,
+  REFUND_NOTICE_HOURS,
+  formatMNT,
+  getService,
+  splitPrice,
+} from "@suvd/shared";
 import { formatLongDate } from "@/lib/dates";
 import { fill, formatAmount } from "@/lib/text";
 import { StepHeading } from "../step-heading";
@@ -43,7 +49,9 @@ export function DepositStep({ state, locale, text, common }: StepProps) {
           <dd className="text-sm tabular-nums">{formatAmount(balance, service, common)}</dd>
         </div>
       </dl>
-      <p className="mt-3.5 text-xs leading-[1.6] text-paper/75">{label.refund}</p>
+      <p className="mt-3.5 text-xs leading-[1.6] text-paper/75">
+        {fill(label.refund, { hours: REFUND_NOTICE_HOURS })}
+      </p>
     </>
   );
 }

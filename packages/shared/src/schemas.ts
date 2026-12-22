@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MN_PHONE_REGEX, stripPhoneSeparators, toE164 } from "./phone";
+import { REFERENCE_REGEX } from "./reference";
 import { serviceIds } from "./services";
 import { stylistIds } from "./team";
 
@@ -51,8 +52,55 @@ export const createAppointmentResponseSchema = z.object({
 });
 export type CreateAppointmentResponse = z.infer<typeof createAppointmentResponseSchema>;
 
-export const paymentStatusSchema = z.enum(["PENDING", "PAID"]);
-export type PaymentStatus = z.infer<typeof paymentStatusSchema>;
+/** PAYMENT_AFTER_EXPIRY: paid once the slot was gone, so the deposit must go back. */
+export const appointmentStatusSchema = z.enum([
+  "PENDING",
+  "PAID",
+  "PAYMENT_AFTER_EXPIRY",
+  "CANCELLED",
+]);
+export type AppointmentStatus = z.infer<typeof appointmentStatusSchema>;
 
-export const checkPaymentResponseSchema = z.object({ status: paymentStatusSchema });
+export const checkPaymentResponseSchema = z.object({ status: appointmentStatusSchema });
 export type CheckPaymentResponse = z.infer<typeof checkPaymentResponseSchema>;
+
+/** The query string we put in the callback URL. QPay does not document its request body. */
+export const paymentCallbackQuerySchema = z.object({
+  reference: z.string().regex(REFERENCE_REGEX),
+  token: z.string().min(1).max(200),
+});
+
+const referenceSchema = z
+  .string()
+  .transform((reference) => reference.trim().toUpperCase())
+  .pipe(z.string().regex(REFERENCE_REGEX));
+
+export const lookupAppointmentSchema = z.object({
+  reference: referenceSchema,
+  phone: phoneSchema,
+});
+export type LookupAppointment = z.infer<typeof lookupAppointmentSchema>;
+
+export const cancelAppointmentParamsSchema = lookupAppointmentSchema.pick({ reference: true });
+export const cancelAppointmentSchema = lookupAppointmentSchema.pick({ phone: true });
+
+/** DUE: owed but not sent back yet. */
+export const refundStatusSchema = z.enum(["NONE", "DUE", "DONE"]);
+export type RefundStatus = z.infer<typeof refundStatusSchema>;
+
+export const managedAppointmentSchema = z.object({
+  reference: z.string(),
+  serviceId: z.enum(serviceIds),
+  stylistId: z.enum(stylistIds),
+  date: z.iso.date(),
+  time: timeSchema,
+  deposit: z.number().int(),
+  balance: z.number().int(),
+  depositPaid: z.boolean(),
+  /** EXPIRED: never paid, and the hold has lapsed. */
+  status: z.enum([...appointmentStatusSchema.options, "EXPIRED"]),
+  refundStatus: refundStatusSchema,
+  /** What cancelling now would do to the deposit, or null if it cannot be cancelled. */
+  cancellation: z.enum(["REFUND", "KEEP", "UNPAID"]).nullable(),
+});
+export type ManagedAppointment = z.infer<typeof managedAppointmentSchema>;

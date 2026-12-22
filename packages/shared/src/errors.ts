@@ -8,7 +8,11 @@ export const apiErrorCodeSchema = z.enum([
   "BAD_REQUEST",
   "NOT_FOUND",
   "INVOICE_NOT_FOUND",
+  "APPOINTMENT_NOT_FOUND",
   "SLOT_TAKEN",
+  "CANNOT_CANCEL",
+  "UNAUTHORIZED",
+  "RATE_LIMITED",
   "PAYMENT_PROVIDER",
   "INTERNAL",
 ]);

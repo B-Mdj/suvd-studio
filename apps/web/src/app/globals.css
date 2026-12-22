@@ -16,6 +16,8 @@
   --color-blush: #ede4e1;
   --color-blush-deep: #e2d6d2;
   --color-brass: #b08d57;
+  /* Behind wine text on selected chips, where plain brass falls short of 4.5:1. */
+  --color-brass-selected: #b8955f;
   --color-brass-light: #e3cba0;
   --color-alert: #f4c9bd;
 }

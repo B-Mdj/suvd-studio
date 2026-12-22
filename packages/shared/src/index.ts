@@ -5,6 +5,7 @@ export * from "./salon";
 export * from "./hours";
 export * from "./slots";
 export * from "./deposit";
+export * from "./cancellation";
 export * from "./format";
 export * from "./reference";
 export * from "./phone";
